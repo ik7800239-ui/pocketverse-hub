@@ -1,0 +1,2 @@
+# ads.txt — Replace placeholder publisher ID with your verified AdSense / Adsterra entries before custom domain launch.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

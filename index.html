@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta name="google-site-verification" content="PorehqCRg5NrBsVYUgPfuvt_CvtC6CRhT_uTnqxITfI" />
+  <script src="https://quge5.com/88/tag.min.js" data-zone="322500" async data-cfasync="false"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PocketVerse Hub — Offline Tools, Finance Calculators & Arcade</title>
+  <meta name="description" content="Free fast client-side image compressor, EMI & GST calculators, JSON/password tools, and HTML5 arcade games. Ready for Web Ads & Play Store AdMob.">
+  <meta name="theme-color" content="#10b981">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icon.svg" alt="PocketVerse">
+      <span>PocketVerse Hub</span>
+    </div>
+    <div class="pill" id="ad-metrics-pill">Ad Slots Active · Preview Mode</div>
+  </header>
+
+  <nav class="nav-tabs" aria-label="Primary sections">
+    <button class="tab-btn active" data-tab="tools">🖼 Image &amp; Dev Tools</button>
+    <button class="tab-btn" data-tab="finance">🧮 Finance Calculators</button>
+    <button class="tab-btn" data-tab="games">🎮 Mini Games</button>
+    <button class="tab-btn" data-tab="monetize">💰 Ads &amp; Play Store</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- Top Banner Ad Container -->
+    <div id="ad-slot-header" class="ad-slot"></div>
+
+    <!-- PANEL 1: TOOLS -->
+    <section id="panel-tools" class="tab-panel">
+      <div class="grid">
+        <div class="card">
+          <h2>Image Compressor &amp; Converter</h2>
+          <p class="muted">Compresses and converts JPEG / PNG / WebP privately in your browser (zero server upload).</p>
+          <label for="img-file">Select Image File</label>
+          <input id="img-file" type="file" accept="image/*">
+          <div class="row">
+            <button id="btn-img-sample" class="btn secondary" type="button">Generate Sample &amp; Compress</button>
+            <button id="btn-img-recompress" class="btn" type="button">Re-compress</button>
+          </div>
+          <label for="img-maxw">Max Width (px)</label>
+          <input id="img-maxw" type="number" value="1280" min="120" max="4096">
+          <label for="img-qual">Quality: <span id="img-qual-val">80%</span></label>
+          <input id="img-qual" type="range" min="15" max="100" value="80">
+          <label for="img-fmt">Output Format</label>
+          <select id="img-fmt">
+            <option value="image/webp">WebP (Smallest)</option>
+            <option value="image/jpeg">JPEG</option>
+            <option value="image/png">PNG</option>
+          </select>
+          <div id="img-stats" class="stat-box">Upload an image or click "Generate Sample &amp; Compress".</div>
+          <div class="row">
+            <a id="img-dl" class="btn accent hidden" href="#" download="compressed.webp">⬇ Download Compressed</a>
+          </div>
+          <img id="img-preview" alt="Compressed preview" class="hidden" style="max-width:100%;margin-top:10px;border-radius:8px;">
+        </div>
+
+        <div class="card">
+          <h2>Text, JSON &amp; Password Studio</h2>
+          <label for="dev-text">Text / JSON Input</label>
+          <textarea id="dev-text" rows="5" placeholder='{"app":"PocketVerse","ready":true}'></textarea>
+          <div class="row">
+            <button id="btn-upper" class="btn secondary" type="button">UPPER</button>
+            <button id="btn-lower" class="btn secondary" type="button">lower</button>
+            <button id="btn-json" class="btn" type="button">Prettify JSON</button>
+          </div>
+          <div id="dev-text-stats" class="stat-box">Characters: 0 · Words: 0 · Lines: 0</div>
+
+          <h3 style="margin-top:16px;">Strong Password Generator</h3>
+          <div class="row">
+            <input id="pass-len" type="number" value="16" min="8" max="48" style="width:90px;">
+            <button id="btn-gen-pass" class="btn accent" type="button">Generate Password</button>
+          </div>
+          <input id="pass-out" type="text" readonly placeholder="Click Generate Password" style="margin-top:8px;">
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: FINANCE -->
+    <section id="panel-finance" class="tab-panel hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>Loan EMI Calculator</h2>
+          <label for="emi-principal">Loan Principal (₹)</label>
+          <input id="emi-principal" type="number" value="500000">
+          <label for="emi-rate">Annual Interest Rate (%)</label>
+          <input id="emi-rate" type="number" step="0.1" value="8.5">
+          <label for="emi-years">Tenure (Years)</label>
+          <input id="emi-years" type="number" value="5">
+          <div class="row">
+            <button id="btn-calc-emi" class="btn" type="button">Calculate EMI</button>
+          </div>
+          <div id="emi-result" class="stat-box"></div>
+        </div>
+
+        <div class="card">
+          <h2>GST &amp; Tax Calculator</h2>
+          <label for="gst-amount">Amount (₹)</label>
+          <input id="gst-amount" type="number" value="1000">
+          <label for="gst-rate">GST Rate (%)</label>
+          <select id="gst-rate">
+            <option value="5">5%</option>
+            <option value="12">12%</option>
+            <option value="18" selected>18%</option>
+            <option value="28">28%</option>
+          </select>
+          <label for="gst-mode">Calculation Mode</label>
+          <select id="gst-mode">
+            <option value="exc">Exclusive (Add GST)</option>
+            <option value="inc">Inclusive (Extract GST)</option>
+          </select>
+          <div class="row">
+            <button id="btn-calc-gst" class="btn accent" type="button">Calculate GST</button>
+          </div>
+          <div id="gst-result" class="stat-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mid Native Ad Container -->
+    <div id="ad-slot-mid" class="ad-slot"></div>
+
+    <!-- PANEL 3: MINI GAMES -->
+    <section id="panel-games" class="tab-panel hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>2048 Neon Puzzle</h2>
+          <div id="score-2048" class="muted">Score: 0 · Best: 0</div>
+          <div id="board-2048" class="board-2048"></div>
+          <div class="row" style="justify-content:center;">
+            <button id="btn-2048-left" class="btn secondary" type="button">◀</button>
+            <button id="btn-2048-up" class="btn secondary" type="button">▲</button>
+            <button id="btn-2048-down" class="btn secondary" type="button">▼</button>
+            <button id="btn-2048-right" class="btn secondary" type="button">▶</button>
+          </div>
+          <div class="row" style="justify-content:center;">
+            <button id="btn-2048-new" class="btn" type="button">New Game</button>
+            <button id="btn-2048-undo-ad" class="btn accent" type="button">🎬 Undo Move (Rewarded Ad)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Neon Orb Dodger Arcade</h2>
+          <div id="arcade-score" class="muted">Orb Dodger Score: 0 (Catch Blue, Dodge Red!)</div>
+          <canvas id="arcade-canvas" class="arcade-canvas" width="320" height="240"></canvas>
+          <div class="row" style="justify-content:center;">
+            <button id="btn-arc-left" class="btn secondary" type="button">◀ Move Left</button>
+            <button id="btn-arc-right" class="btn secondary" type="button">Move Right ▶</button>
+          </div>
+          <div class="row" style="justify-content:center;">
+            <button id="btn-arcade-start" class="btn" type="button">▶ Start Arcade</button>
+            <button id="btn-arcade-revive" class="btn accent" type="button">🎬 Revive +25 (Rewarded Ad)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 4: MONETIZE & PLAY STORE -->
+    <section id="panel-monetize" class="tab-panel hidden">
+      <div class="card">
+        <h2>Web Ads (Phase 1) → Google Play AdMob (Phase 2)</h2>
+        <div class="stat-box">
+          <strong>Strict Clean Policy (Zero 18+ Ads):</strong>
+          <ul>
+            <li><b>Web (Google AdSense / Adsterra):</b> Only <b>Mainstream Clean Banner / Native</b> ads allowed. In network dashboard, explicitly <b>disable 18+ / Adult / Dating / Gambling / Popunder</b> categories.</li>
+            <li><b>Play Store (AdMob):</b> Enforces <code>maxAdContentRating: "G"</code> in <code>ads-config.js</code> &amp; <code>ad-bridge.js</code> — all adult/mature ad categories remain blocked.</li>
+          </ul>
+          <strong>Phase 1 — Live Web Monetization (Free Hosting):</strong>
+          <ol>
+            <li>Edit <code>ads-config.js</code> and paste your <b>Google AdSense</b> or <b>Clean-Filtered Adsterra</b> Banner ID.</li>
+            <li>Update <code>ads.txt</code> with your Publisher ID so ad networks verify your domain.</li>
+            <li>Deploy this entire folder using JARVIS <code>deploy_project</code> (Netlify Drop / Vercel / Cloudflare Pages / GitHub Pages).</li>
+          </ol>
+          <strong>Phase 2 — Android APK / Play Store `.aab` with AdMob:</strong>
+          <ol>
+            <li><code>capacitor.config.json</code> and <code>AdBridge.showRewarded()</code> are already wired for <code>@capacitor-community/admob</code> with <code>G</code> rating enforcement.</li>
+            <li>When ready for Google Play Console ($25 one-time), switch <code>mode: "admob"</code> in <code>ads-config.js</code>, host <code>app-ads.txt</code>, and run Capacitor Android build / GitHub Actions APK workflow.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Ad Container -->
+    <div id="ad-slot-footer" class="ad-slot"></div>
+  </main>
+
+  <footer>
+    <span>© 2026 PocketVerse Hub · Client-Side PWA</span>
+    <span>
+      <a href="about.html">About</a> ·
+      <a href="privacy.html">Privacy Policy</a> ·
+      <a href="terms.html">Terms</a> ·
+      <a href="contact.html">Contact</a> ·
+      <a href="ads.txt">ads.txt</a>
+    </span>
+  </footer>
+
+  <!-- Rewarded Ad Preview Modal -->
+  <div id="ad-reward-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin-top:0;color:#38bdf8;">Rewarded Video Ad Hook</h3>
+      <p id="ad-modal-msg" class="muted"></p>
+      <p id="ad-modal-timer" style="font-weight:700;color:#10b981;"></p>
+      <button id="ad-modal-claim" class="btn" type="button" disabled>Claim Reward</button>
+    </div>
+  </div>
+
+  <div id="global-toast" class="toast hidden"></div>
+
+  <script defer src="ads-config.js"></script>
+  <script defer src="ad-bridge.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
